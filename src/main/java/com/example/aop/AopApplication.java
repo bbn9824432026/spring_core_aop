@@ -20,6 +20,7 @@ public class AopApplication {
             } catch (IllegalArgumentException exception) {
                 System.out.println("Caught: " + exception.getMessage());
             }
+            System.out.println(service.measure("Lab 7")); // Runs through around advice
         }
     }
 }

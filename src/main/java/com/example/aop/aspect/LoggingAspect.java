@@ -1,16 +1,36 @@
 package com.example.aop.aspect;
 
 import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.After;
 import org.aspectj.lang.annotation.AfterReturning;
 import org.aspectj.lang.annotation.AfterThrowing;
 import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Before;
 import org.springframework.stereotype.Component;
 
 @Aspect // Marks this class as a collection of advice and pointcuts
 @Component // Registers the aspect with Spring so auto-proxy can find it
 public class LoggingAspect {
+    @Around("execution(* com.example.aop.domain.GreetingService.measure(String))")
+    public Object aroundMeasure(ProceedingJoinPoint joinPoint) throws Throwable {
+        long start = System.nanoTime(); // Start timing before the target call
+        try {
+            Object result = joinPoint.proceed(); // Calls the original method
+            long elapsed = System.nanoTime() - start;
+            System.out.println("Around: " + joinPoint.getSignature().getName()
+                    + ", result=" + result + ", elapsedNs=" + elapsed);
+            return result;
+        } catch (Throwable error) {
+            long elapsed = System.nanoTime() - start;
+            System.out.println("Around: " + joinPoint.getSignature().getName()
+                    + ", error=" + error.getClass().getSimpleName()
+                    + ", elapsedNs=" + elapsed);
+            throw error;
+        }
+    }
+
     @AfterReturning(
             pointcut = "execution(* com.example.aop.domain.GreetingService.validate(String))",
             returning = "result")

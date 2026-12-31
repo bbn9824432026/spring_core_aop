@@ -27,4 +27,13 @@ public class GreetingService {
         }
         return "Validated, " + name;
     }
+
+    public String measure(String name) {
+        try {
+            Thread.sleep(20);
+        } catch (InterruptedException exception) {
+            Thread.currentThread().interrupt();
+        }
+        return "Measured, " + name;
+    }
 }
