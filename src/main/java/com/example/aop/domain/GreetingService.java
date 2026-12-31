@@ -20,4 +20,11 @@ public class GreetingService {
     public String greetRequest(@AuditedRequest GreetingRequest request) {
         return "Hello, " + request.name();
     }
+
+    public String validate(String name) {
+        if ("fail".equals(name)) {
+            throw new IllegalArgumentException("Name is not allowed");
+        }
+        return "Validated, " + name;
+    }
 }

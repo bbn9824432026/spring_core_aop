@@ -14,6 +14,12 @@ public class AopApplication {
             System.out.println(service.farewell("Lab 4")); // Calls another matched method
             GreetingRequest request = new GreetingRequest("Lab 5");
             System.out.println(service.greetRequest(request)); // Calls through argument-based pointcuts
+            System.out.println(service.validate("Lab 6")); // Runs after-returning advice
+            try {
+                service.validate("fail"); // Throws and runs after-throwing advice
+            } catch (IllegalArgumentException exception) {
+                System.out.println("Caught: " + exception.getMessage());
+            }
         }
     }
 }

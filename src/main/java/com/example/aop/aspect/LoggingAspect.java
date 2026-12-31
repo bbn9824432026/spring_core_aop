@@ -1,6 +1,9 @@
 package com.example.aop.aspect;
 
 import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.annotation.After;
+import org.aspectj.lang.annotation.AfterReturning;
+import org.aspectj.lang.annotation.AfterThrowing;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.springframework.stereotype.Component;
@@ -8,6 +11,27 @@ import org.springframework.stereotype.Component;
 @Aspect // Marks this class as a collection of advice and pointcuts
 @Component // Registers the aspect with Spring so auto-proxy can find it
 public class LoggingAspect {
+    @AfterReturning(
+            pointcut = "execution(* com.example.aop.domain.GreetingService.validate(String))",
+            returning = "result")
+    public void afterValidation(JoinPoint joinPoint, Object result) {
+        System.out.println("AfterReturning: " + joinPoint.getSignature().getName()
+                + ", result=" + result);
+    }
+
+    @AfterThrowing(
+            pointcut = "execution(* com.example.aop.domain.GreetingService.validate(String))",
+            throwing = "error")
+    public void afterValidationFailure(JoinPoint joinPoint, IllegalArgumentException error) {
+        System.out.println("AfterThrowing: " + joinPoint.getSignature().getName()
+                + ", error=" + error.getMessage());
+    }
+
+    @After("execution(* com.example.aop.domain.GreetingService.validate(String))")
+    public void afterValidationAlways(JoinPoint joinPoint) {
+        System.out.println("After: " + joinPoint.getSignature().getName());
+    }
+
     @Before("args(String)")
     public void beforeStringArgument(JoinPoint joinPoint) {
         System.out.println("args(String) match: " + joinPoint.getSignature().getName());
