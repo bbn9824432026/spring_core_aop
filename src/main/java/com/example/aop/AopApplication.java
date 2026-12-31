@@ -9,7 +9,7 @@ public class AopApplication {
         try (AnnotationConfigApplicationContext context =
                      new AnnotationConfigApplicationContext(AppConfig.class)) {
             GreetingService service = context.getBean(GreetingService.class);
-            System.out.println(service.greet("Lab 1")); // Calls the bean returned by Spring
+            System.out.println(service.greet("Lab 3")); // Calls the bean through the Spring proxy
         }
     }
 }

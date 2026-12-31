@@ -1,6 +1,9 @@
 package com.example.aop.aspect;
 
+import java.util.Arrays;
+
 import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.Signature;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.springframework.stereotype.Component;
@@ -10,6 +13,11 @@ import org.springframework.stereotype.Component;
 public class LoggingAspect {
     @Before("execution(* com.example.aop.domain.GreetingService.greet(String))")
     public void beforeGreeting(JoinPoint joinPoint) {
-        System.out.println("Before: " + joinPoint.getSignature().getName()); // Runs before greet
+        Signature signature = joinPoint.getSignature(); // Identifies the intercepted method
+        System.out.println("Signature: " + signature.getName());
+        System.out.println("Declaring type: " + signature.getDeclaringTypeName());
+        System.out.println("Arguments: " + Arrays.toString(joinPoint.getArgs())); // Reads method parameters
+        System.out.println("Target: " + joinPoint.getTarget().getClass().getName()); // The original bean
+        System.out.println("Proxy: " + joinPoint.getThis().getClass().getName()); // The bean exposed to caller
     }
 }
