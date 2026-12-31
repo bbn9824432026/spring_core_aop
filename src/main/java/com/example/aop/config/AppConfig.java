@@ -1,13 +1,11 @@
 package com.example.aop.config;
 
-import com.example.aop.domain.GreetingService;
-import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.EnableAspectJAutoProxy;
 
-@Configuration // Registers this class as a source of bean definitions
+@Configuration // Registers this class as a source of bean and aspect definitions
+@ComponentScan("com.example.aop") // Discovers @Component and @Aspect classes
+@EnableAspectJAutoProxy // Creates proxies for beans and activates AspectJ-style advice
 public class AppConfig {
-    @Bean // Registers the returned GreetingService instance in the container
-    public GreetingService greetingService() {
-        return new GreetingService();
-    }
 }
