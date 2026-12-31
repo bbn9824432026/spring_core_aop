@@ -8,11 +8,43 @@ import org.aspectj.lang.annotation.AfterThrowing;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Before;
+import org.aspectj.lang.annotation.Pointcut;
 import org.springframework.stereotype.Component;
 
 @Aspect // Marks this class as a collection of advice and pointcuts
 @Component // Registers the aspect with Spring so auto-proxy can find it
 public class LoggingAspect {
+    @Pointcut("execution(* com.example.aop.domain.GreetingService.*(..))")
+    public void anyGreetingServiceMethod() {
+    }
+
+    @Pointcut("args(String)")
+    public void stringArgument() {
+    }
+
+    @Pointcut("@target(com.example.aop.annotation.Tracked)")
+    public void trackedTarget() {
+    }
+
+    @Pointcut("anyGreetingServiceMethod() && stringArgument()")
+    public void serviceStringMethods() {
+    }
+
+    @Before("serviceStringMethods()")
+    public void beforeNamedPointcut(JoinPoint joinPoint) {
+        System.out.println("Named pointcut: " + joinPoint.getSignature().getName());
+    }
+
+    @Before("trackedTarget() || @within(com.example.aop.annotation.Tracked)")
+    public void beforeOrWithin(JoinPoint joinPoint) {
+        System.out.println("OR/annotation pointcut: " + joinPoint.getSignature().getName());
+    }
+
+    @Before("anyGreetingServiceMethod() && !@annotation(com.example.aop.annotation.Audited)")
+    public void beforeUnAuditedServiceMethod(JoinPoint joinPoint) {
+        System.out.println("NOT unaudited method: " + joinPoint.getSignature().getName());
+    }
+
     @Around("execution(* com.example.aop.domain.GreetingService.measure(String))")
     public Object aroundMeasure(ProceedingJoinPoint joinPoint) throws Throwable {
         long start = System.nanoTime(); // Start timing before the target call
