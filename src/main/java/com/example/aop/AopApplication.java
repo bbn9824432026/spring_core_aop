@@ -26,6 +26,7 @@ public class AopApplication {
             System.out.println(capabilities.cheer("Lab 9")); // Runs the introduced interface
             System.out.println(service.normalize("Lab 10")); // Uses argument replacement
             System.out.println(service.normalize("fail")); // Uses exception recovery
+            System.out.println(service.timedHello("Lab 12")); // Uses annotation-based timing
         }
     }
 }

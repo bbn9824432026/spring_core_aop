@@ -13,11 +13,23 @@ import org.aspectj.lang.annotation.DeclareParents;
 import com.example.aop.domain.GreetingCapabilities;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
+import com.example.aop.annotation.Timed;
 
 @Aspect // Marks this class as a collection of advice and pointcuts
 @Component // Registers the aspect with Spring so auto-proxy can find it
 @Order(2) // Runs its around advice inside the outer order-1 aspect
 public class LoggingAspect {
+    @Around("@annotation(timed)")
+    public Object aroundTimed(ProceedingJoinPoint joinPoint, Timed timed) throws Throwable {
+        long start = System.nanoTime();
+        Object result = joinPoint.proceed();
+        long elapsed = System.nanoTime() - start;
+        System.out.println("Timed[" + timed.label() + "]: "
+                + joinPoint.getSignature().getName()
+                + ", elapsedNs=" + elapsed);
+        return result;
+    }
+
     @Around("execution(* com.example.aop.domain.GreetingService.normalize(String))")
     public Object aroundNormalize(ProceedingJoinPoint joinPoint) throws Throwable {
         System.out.println("Join kind: " + joinPoint.getKind());

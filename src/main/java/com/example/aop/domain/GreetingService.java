@@ -3,6 +3,7 @@ package com.example.aop.domain;
 import com.example.aop.annotation.AuditedRequest;
 import com.example.aop.annotation.Tracked;
 import com.example.aop.annotation.Audited;
+import com.example.aop.annotation.Timed;
 import org.springframework.stereotype.Component;
 
 @Component // Registers this service with component scanning
@@ -42,5 +43,15 @@ public class GreetingService {
             throw new IllegalArgumentException("Cannot normalize fail");
         }
         return "Normalized, " + name;
+    }
+
+    @Timed(label = "greeting")
+    public String timedHello(String name) {
+        try {
+            Thread.sleep(10);
+        } catch (InterruptedException exception) {
+            Thread.currentThread().interrupt();
+        }
+        return "Timed Hello, " + name;
     }
 }
