@@ -13,6 +13,8 @@ import com.example.aop.domain.GreetingService;
 import org.springframework.aop.framework.ProxyFactory;
 import org.springframework.aop.support.AopUtils;
 import org.springframework.aop.support.NameMatchMethodPointcut;
+import org.springframework.aop.support.DefaultPointcutAdvisor;
+import org.springframework.aop.Advisor;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
 public class AopApplication {
@@ -77,6 +79,20 @@ public class AopApplication {
                     + namePointcut.matches(
                         GreetingService.class.getMethod("measure", String.class),
                         GreetingService.class));
+
+            Advisor validateAdvisor =
+                    new DefaultPointcutAdvisor(
+                            validatePointcut,
+                            new InterfaceBeforeAdvice());
+
+            ProxyFactory advisorFactory = new ProxyFactory(new GreetingService());
+            advisorFactory.setProxyTargetClass(true);
+            advisorFactory.addAdvisor(validateAdvisor);
+            GreetingService advisorProxy =
+                    (GreetingService) advisorFactory.getProxy();
+
+            System.out.println(advisorProxy.validate("Lab 18"));
+            System.out.println(advisorProxy.measure("Lab 18"));
         }
     }
 }
