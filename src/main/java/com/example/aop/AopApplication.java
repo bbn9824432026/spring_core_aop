@@ -13,6 +13,7 @@ import com.example.aop.domain.GreetingService;
 import org.springframework.aop.framework.ProxyFactory;
 import org.springframework.aop.support.AopUtils;
 import org.springframework.aop.support.NameMatchMethodPointcut;
+import org.springframework.aop.framework.Advised;
 import org.springframework.aop.support.DefaultPointcutAdvisor;
 import org.springframework.aop.Advisor;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
@@ -21,8 +22,8 @@ public class AopApplication {
     public static void main(String[] args) throws Exception {
         try (AnnotationConfigApplicationContext context =
                      new AnnotationConfigApplicationContext(AppConfig.class)) {
-            GreetingService service = context.getBean(GreetingService.class);
-            GreetingApi greetingApi = context.getBean(GreetingApi.class);
+            GreetingService service = context.getBean("greetingService", GreetingService.class);
+            GreetingApi greetingApi = context.getBean("greetingService", GreetingApi.class);
             System.out.println("CGLIB proxy: " + AopUtils.isCglibProxy(service));
             System.out.println("JDK proxy: " + AopUtils.isJdkDynamicProxy(greetingApi));
             System.out.println(service.greet("Lab 3")); // Calls through the Spring proxy
@@ -93,6 +94,18 @@ public class AopApplication {
 
             System.out.println(advisorProxy.validate("Lab 18"));
             System.out.println(advisorProxy.measure("Lab 18"));
+
+            GreetingService factoryBeanProxy =
+                    context.getBean("greetingProxyFactory", GreetingService.class);
+            System.out.println("Factory bean proxy: "
+                    + AopUtils.isAopProxy(factoryBeanProxy));
+
+            Advised advised = (Advised) advisorProxy;
+            System.out.println("Advised: " + (advised.isProxyTargetClass()
+                    ? "CGLIB target class"
+                    : "interface proxy"));
+            System.out.println("Advisors: " + advised.getAdvisors().length);
+            System.out.println(factoryBeanProxy.validate("Lab 20"));
         }
     }
 }
