@@ -3,6 +3,7 @@ package com.example.aop;
 import com.example.aop.advice.InterfaceAfterReturningAdvice;
 import com.example.aop.advice.InterfaceBeforeAdvice;
 import com.example.aop.advice.InterfaceThrowsAdvice;
+import com.example.aop.advice.InterfaceMethodInterceptor;
 import com.example.aop.config.AppConfig;
 import com.example.aop.domain.GreetingApi;
 import com.example.aop.domain.GreetingCapabilities;
@@ -52,6 +53,15 @@ public class AopApplication {
             } catch (IllegalArgumentException exception) {
                 System.out.println("Caught interface throws: " + exception.getMessage());
             }
+
+            ProxyFactory interceptorFactory = new ProxyFactory(new GreetingService());
+            interceptorFactory.setProxyTargetClass(true);
+            interceptorFactory.addAdvice(new InterfaceMethodInterceptor());
+            GreetingService interceptorProxy =
+                    (GreetingService) interceptorFactory.getProxy();
+
+            System.out.println(interceptorProxy.measure("Lab 16"));
+            System.out.println(interceptorProxy.validate("fail"));
         }
     }
 }
