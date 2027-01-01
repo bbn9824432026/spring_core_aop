@@ -32,6 +32,8 @@ public class AopApplication {
             System.out.println(service.normalize("Lab 10")); // Uses argument replacement
             System.out.println(service.normalize("fail")); // Uses exception recovery
             System.out.println(service.timedHello("Lab 12")); // Uses annotation-based timing
+            System.out.println("Direct: " + service.directSelfCall("Lab 14"));
+            System.out.println("Proxied: " + service.proxiedSelfCall("Lab 14"));
         }
     }
 }
