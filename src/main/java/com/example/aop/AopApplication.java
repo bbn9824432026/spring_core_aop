@@ -1,9 +1,11 @@
 package com.example.aop;
 
 import com.example.aop.config.AppConfig;
+import com.example.aop.domain.GreetingApi;
 import com.example.aop.domain.GreetingCapabilities;
 import com.example.aop.domain.GreetingRequest;
 import com.example.aop.domain.GreetingService;
+import org.springframework.aop.support.AopUtils;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
 public class AopApplication {
@@ -11,6 +13,9 @@ public class AopApplication {
         try (AnnotationConfigApplicationContext context =
                      new AnnotationConfigApplicationContext(AppConfig.class)) {
             GreetingService service = context.getBean(GreetingService.class);
+            GreetingApi greetingApi = context.getBean(GreetingApi.class);
+            System.out.println("CGLIB proxy: " + AopUtils.isCglibProxy(service));
+            System.out.println("JDK proxy: " + AopUtils.isJdkDynamicProxy(greetingApi));
             System.out.println(service.greet("Lab 3")); // Calls through the Spring proxy
             System.out.println(service.farewell("Lab 4")); // Calls another matched method
             GreetingRequest request = new GreetingRequest("Lab 5");

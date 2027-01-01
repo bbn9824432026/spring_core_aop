@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 
 @Component // Registers this service with component scanning
 @Tracked // Marks the class for @target and @within pointcuts
-public class GreetingService {
+public class GreetingService implements GreetingApi {
     public String greet(String name) {
         return "Hello, " + name;
     }

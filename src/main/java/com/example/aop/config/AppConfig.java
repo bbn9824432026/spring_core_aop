@@ -6,6 +6,6 @@ import org.springframework.context.annotation.EnableAspectJAutoProxy;
 
 @Configuration // Registers this class as a source of bean and aspect definitions
 @ComponentScan("com.example.aop") // Discovers @Component and @Aspect classes
-@EnableAspectJAutoProxy // Creates proxies for beans and activates AspectJ-style advice
+@EnableAspectJAutoProxy(proxyTargetClass = true) // Forces CGLIB class-based proxies
 public class AppConfig {
 }
