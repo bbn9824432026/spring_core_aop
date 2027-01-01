@@ -4,6 +4,7 @@ import com.example.aop.advice.InterfaceAfterReturningAdvice;
 import com.example.aop.advice.InterfaceBeforeAdvice;
 import com.example.aop.advice.InterfaceThrowsAdvice;
 import com.example.aop.advice.InterfaceMethodInterceptor;
+import com.example.aop.advice.ValidateMethodPointcut;
 import com.example.aop.config.AppConfig;
 import com.example.aop.domain.GreetingApi;
 import com.example.aop.domain.GreetingCapabilities;
@@ -11,10 +12,11 @@ import com.example.aop.domain.GreetingRequest;
 import com.example.aop.domain.GreetingService;
 import org.springframework.aop.framework.ProxyFactory;
 import org.springframework.aop.support.AopUtils;
+import org.springframework.aop.support.NameMatchMethodPointcut;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
 public class AopApplication {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         try (AnnotationConfigApplicationContext context =
                      new AnnotationConfigApplicationContext(AppConfig.class)) {
             GreetingService service = context.getBean(GreetingService.class);
@@ -62,6 +64,19 @@ public class AopApplication {
 
             System.out.println(interceptorProxy.measure("Lab 16"));
             System.out.println(interceptorProxy.validate("fail"));
+
+            ValidateMethodPointcut validatePointcut = new ValidateMethodPointcut();
+            NameMatchMethodPointcut namePointcut = new NameMatchMethodPointcut();
+            namePointcut.setMappedName("measure");
+
+            System.out.println("Custom validate match: "
+                    + validatePointcut.matches(
+                        GreetingService.class.getMethod("validate", String.class),
+                        GreetingService.class));
+            System.out.println("Name measure match: "
+                    + namePointcut.matches(
+                        GreetingService.class.getMethod("measure", String.class),
+                        GreetingService.class));
         }
     }
 }
