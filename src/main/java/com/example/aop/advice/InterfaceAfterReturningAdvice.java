@@ -1,0 +1,13 @@
+package com.example.aop.advice;
+
+import java.lang.reflect.Method;
+
+import org.springframework.aop.AfterReturningAdvice;
+
+public class InterfaceAfterReturningAdvice implements AfterReturningAdvice {
+    @Override
+    public void afterReturning(Object returnValue, Method method,
+                               Object[] args, Object target) {
+        System.out.println("Interface after-returning: " + returnValue);
+    }
+}

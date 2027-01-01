@@ -1,10 +1,14 @@
 package com.example.aop;
 
+import com.example.aop.advice.InterfaceAfterReturningAdvice;
+import com.example.aop.advice.InterfaceBeforeAdvice;
+import com.example.aop.advice.InterfaceThrowsAdvice;
 import com.example.aop.config.AppConfig;
 import com.example.aop.domain.GreetingApi;
 import com.example.aop.domain.GreetingCapabilities;
 import com.example.aop.domain.GreetingRequest;
 import com.example.aop.domain.GreetingService;
+import org.springframework.aop.framework.ProxyFactory;
 import org.springframework.aop.support.AopUtils;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
@@ -34,6 +38,20 @@ public class AopApplication {
             System.out.println(service.timedHello("Lab 12")); // Uses annotation-based timing
             System.out.println("Direct: " + service.directSelfCall("Lab 14"));
             System.out.println("Proxied: " + service.proxiedSelfCall("Lab 14"));
+
+            ProxyFactory proxyFactory = new ProxyFactory(new GreetingService());
+            proxyFactory.setProxyTargetClass(true);
+            proxyFactory.addAdvice(new InterfaceBeforeAdvice());
+            proxyFactory.addAdvice(new InterfaceAfterReturningAdvice());
+            proxyFactory.addAdvice(new InterfaceThrowsAdvice());
+            GreetingService factoryProxy = (GreetingService) proxyFactory.getProxy();
+
+            System.out.println(factoryProxy.validate("Lab 15"));
+            try {
+                factoryProxy.validate("fail");
+            } catch (IllegalArgumentException exception) {
+                System.out.println("Caught interface throws: " + exception.getMessage());
+            }
         }
     }
 }
