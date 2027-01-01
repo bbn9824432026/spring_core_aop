@@ -9,11 +9,18 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.annotation.Pointcut;
+import org.aspectj.lang.annotation.DeclareParents;
+import com.example.aop.domain.GreetingCapabilities;
 import org.springframework.stereotype.Component;
 
 @Aspect // Marks this class as a collection of advice and pointcuts
 @Component // Registers the aspect with Spring so auto-proxy can find it
 public class LoggingAspect {
+    @DeclareParents(
+            value = "com.example.aop.domain.GreetingService+",
+            defaultImpl = GreetingCapabilitiesImpl.class)
+    public GreetingCapabilities greetingCapabilities;
+
     @Pointcut("execution(* com.example.aop.domain.GreetingService.*(..))")
     public void anyGreetingServiceMethod() {
     }

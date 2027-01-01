@@ -1,6 +1,7 @@
 package com.example.aop;
 
 import com.example.aop.config.AppConfig;
+import com.example.aop.domain.GreetingCapabilities;
 import com.example.aop.domain.GreetingRequest;
 import com.example.aop.domain.GreetingService;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
@@ -21,6 +22,8 @@ public class AopApplication {
                 System.out.println("Caught: " + exception.getMessage());
             }
             System.out.println(service.measure("Lab 7")); // Runs through around advice
+            GreetingCapabilities capabilities = (GreetingCapabilities) service;
+            System.out.println(capabilities.cheer("Lab 9")); // Runs the introduced interface
         }
     }
 }
