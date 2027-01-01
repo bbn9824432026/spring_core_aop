@@ -11,10 +11,12 @@ import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.annotation.Pointcut;
 import org.aspectj.lang.annotation.DeclareParents;
 import com.example.aop.domain.GreetingCapabilities;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 @Aspect // Marks this class as a collection of advice and pointcuts
 @Component // Registers the aspect with Spring so auto-proxy can find it
+@Order(2) // Runs its around advice inside the outer order-1 aspect
 public class LoggingAspect {
     @Around("execution(* com.example.aop.domain.GreetingService.normalize(String))")
     public Object aroundNormalize(ProceedingJoinPoint joinPoint) throws Throwable {
