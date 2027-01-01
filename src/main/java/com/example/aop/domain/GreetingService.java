@@ -36,4 +36,11 @@ public class GreetingService {
         }
         return "Measured, " + name;
     }
+
+    public String normalize(String name) {
+        if ("fail".equals(name)) {
+            throw new IllegalArgumentException("Cannot normalize fail");
+        }
+        return "Normalized, " + name;
+    }
 }

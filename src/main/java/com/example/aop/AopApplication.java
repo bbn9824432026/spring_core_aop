@@ -24,6 +24,8 @@ public class AopApplication {
             System.out.println(service.measure("Lab 7")); // Runs through around advice
             GreetingCapabilities capabilities = (GreetingCapabilities) service;
             System.out.println(capabilities.cheer("Lab 9")); // Runs the introduced interface
+            System.out.println(service.normalize("Lab 10")); // Uses argument replacement
+            System.out.println(service.normalize("fail")); // Uses exception recovery
         }
     }
 }

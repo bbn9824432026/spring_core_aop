@@ -16,6 +16,22 @@ import org.springframework.stereotype.Component;
 @Aspect // Marks this class as a collection of advice and pointcuts
 @Component // Registers the aspect with Spring so auto-proxy can find it
 public class LoggingAspect {
+    @Around("execution(* com.example.aop.domain.GreetingService.normalize(String))")
+    public Object aroundNormalize(ProceedingJoinPoint joinPoint) throws Throwable {
+        System.out.println("Join kind: " + joinPoint.getKind());
+        Object[] args = joinPoint.getArgs();
+        if (!"fail".equals(args[0])) {
+            args[0] = "Lab 10";
+        }
+        try {
+            return joinPoint.proceed(args);
+        } catch (IllegalArgumentException error) {
+            System.out.println("Recovered: " + error.getMessage());
+            args[0] = "Lab 10";
+            return "Recovered, " + args[0];
+        }
+    }
+
     @DeclareParents(
             value = "com.example.aop.domain.GreetingService+",
             defaultImpl = GreetingCapabilitiesImpl.class)
